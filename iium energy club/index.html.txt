@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IIUM Energy Club (IEC) | Powering a Sustainable Future</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-dark: #050806;
+      --bg-card: #0c140f;
+      --bg-card-hover: #111d16;
+      --border-subtle: rgba(34, 197, 94, 0.18);
+      --border-glow: rgba(34, 197, 94, 0.55);
+      --green-primary: #22c55e;
+      --green-bright: #4ade80;
+      --green-dark: #15803d;
+      --text-main: #f3f7f4;
+      --text-muted: #9caea3;
+      --nav-height: 76px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, .brand-text {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Ambient Background Grid & Glow */
+    .bg-grid {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(34, 197, 94, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 197, 94, 0.04) 1px, transparent 1px);
+      background-size: 48px 48px;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    .bg-glow {
+      position: fixed;
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(34, 197, 94, 0.14) 0%, rgba(5, 8, 6, 0) 70%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Logo Wrappers */
+    .logo-circle {
+      border-radius: 50%;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #fbfaf5;
+    }
+
+    .logo-circle img,
+    .logo-circle svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .logo-fallback-svg {
+      display: none;
+    }
+
+    .nav-logo {
+      width: 44px;
+      height: 44px;
+      box-shadow: 0 0 16px rgba(34, 197, 94, 0.3);
+    }
+
+    .hero-logo {
+      width: 126px;
+      height: 126px;
+      margin: 0 auto 24px;
+      border: 3px solid rgba(34, 197, 94, 0.45);
+      box-shadow: 0 0 40px rgba(34, 197, 94, 0.25);
+    }
+
+    /* Navbar */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--nav-height);
+      background: rgba(5, 8, 6, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      z-index: 1000;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+    }
+
+    .brand-text {
+      font-weight: 700;
+      font-size: 1.15rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-text span {
+      color: var(--green-bright);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--green-bright);
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 18px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid var(--green-primary);
+      border-radius: 8px;
+      color: var(--green-bright) !important;
+      font-weight: 600 !important;
+      transition: all 0.25s ease !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--green-primary);
+      color: #030704 !important;
+      box-shadow: 0 0 20px rgba(34, 197, 94, 0.4);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    /* Section General */
+    section {
+      padding: 96px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid var(--border-subtle);
+      color: var(--green-bright);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      margin-bottom: 14px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* 1. Hero / Welcoming Section */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding-top: calc(var(--nav-height) + 40px);
+      position: relative;
+    }
+
+    .hero-content {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.1);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: var(--green-bright);
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .pulse-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green-bright);
+      box-shadow: 0 0 10px var(--green-bright);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    .hero-content h1 {
+      font-size: clamp(2.5rem, 6vw, 4.3rem);
+      font-weight: 700;
+      line-height: 1.08;
+      margin-bottom: 22px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-content h1 span {
+      background: linear-gradient(90deg, #4ade80, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-content p {
+      font-size: clamp(1.05rem, 2vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 660px;
+      margin: 0 auto 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      background: var(--green-primary);
+      color: #030704;
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 8px 25px rgba(34, 197, 94, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--green-bright);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(34, 197, 94, 0.4);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 28px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 600;
+      font-size: 1rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      text-decoration: none;
+      transition: all 0.25s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--green-primary);
+      background: var(--bg-card-hover);
+      transform: translateY(-2px);
+    }
+
+    /* Quick Stats Strip */
+    .hero-stats {
+      margin-top: 60px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 24px;
+      background: rgba(12, 20, 15, 0.75);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-item h3 {
+      font-size: 2rem;
+      color: var(--green-bright);
+    }
+
+    .stat-item p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+
+    /* 2. Vision & Mission Section */
+    .vm-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .vm-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 40px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    .vm-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, var(--green-primary), transparent);
+    }
+
+    .vm-card:hover {
+      border-color: var(--border-glow);
+      transform: translateY(-4px);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+    }
+
+    .vm-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.25);
+      display: grid;
+      place-items: center;
+      color: var(--green-bright);
+      margin-bottom: 24px;
+    }
+
+    .vm-card h3 {
+      font-size: 1.75rem;
+      margin-bottom: 16px;
+    }
+
+    .vm-lead {
+      color: var(--text-main);
+      font-size: 1.08rem;
+      font-weight: 500;
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+
+    .mission-list {
+      list-style: none;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .mission-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.98rem;
+    }
+
+    .mission-list li strong {
+      color: var(--green-bright);
+      font-weight: 600;
+    }
+
+    .mission-list li svg {
+      flex-shrink: 0;
+      margin-top: 4px;
+      color: var(--green-bright);
+    }
+
+    /* 3. 5 Bureaus Section */
+    .bureaus-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 24px;
+    }
+
+    .bureau-card {
+      flex: 1 1 320px;
+      max-width: 368px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 30px;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .bureau-card:hover {
+      background: var(--bg-card-hover);
+      border-color: var(--green-primary);
+      transform: translateY(-5px);
+      box-shadow: 0 12px 32px rgba(34, 197, 94, 0.1);
+    }
+
+    .bureau-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 22px;
+    }
+
+    .bureau-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: rgba(34, 197, 94, 0.12);
+      color: var(--green-bright);
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(34, 197, 94, 0.25);
+    }
+
+    .bureau-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: rgba(74, 222, 128, 0.45);
+    }
+
+    .bureau-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .bureau-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* 4. Past Programs Gallery Section */
+    .gallery-filters {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .filter-btn {
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: var(--green-primary);
+      color: #030704;
+      border-color: var(--green-primary);
+      font-weight: 600;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .program-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .program-card:hover {
+      border-color: var(--green-primary);
+      transform: translateY(-5px);
+      box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5);
+    }
+
+    .program-img-box {
+      position: relative;
+      height: 220px;
+      overflow: hidden;
+      background: #08100b;
+    }
+
+    .program-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+      display: block;
+    }
+
+    .program-card:hover .program-img-box img {
+      transform: scale(1.06);
+    }
+
+    .program-badge {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(5, 8, 6, 0.85);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-subtle);
+      color: var(--green-bright);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .program-info {
+      padding: 22px;
+    }
+
+    .program-date {
+      font-size: 0.82rem;
+      color: var(--green-bright);
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+
+    .program-info h3 {
+      font-size: 1.18rem;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .program-info p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* 5. Join & Connect Section */
+    .join-banner {
+      background: linear-gradient(135deg, rgba(16, 40, 24, 0.9), rgba(10, 18, 13, 0.95));
+      border: 1px solid var(--border-glow);
+      border-radius: 24px;
+      padding: 56px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .join-banner h2 {
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      margin-bottom: 14px;
+    }
+
+    .join-banner p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 32px;
+      font-size: 1.05rem;
+    }
+
+    .join-cta-group {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .social-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .social-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 20px;
+      background: rgba(5, 8, 6, 0.65);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: all 0.25s ease;
+    }
+
+    .social-pill svg {
+      color: var(--green-bright);
+    }
+
+    .social-pill:hover {
+      border-color: var(--green-primary);
+      background: rgba(34, 197, 94, 0.12);
+      transform: translateY(-2px);
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 4, 0.9);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      padding: 24px;
+    }
+
+    .lightbox.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      background: var(--bg-card);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      max-width: 760px;
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      animation: fadeUp 0.25s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(5, 8, 6, 0.8);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      z-index: 10;
+    }
+
+    .lightbox-close:hover {
+      background: var(--green-primary);
+      color: #030704;
+    }
+
+    .lightbox-img {
+      width: 100%;
+      max-height: 450px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .lightbox-body {
+      padding: 26px;
+    }
+
+    .lightbox-body h3 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+    }
+
+    .lightbox-body p {
+      color: var(--text-muted);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      background: #030504;
+      padding: 56px 0 32px;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--green-bright);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding-top: 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .vm-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: fixed;
+        top: var(--nav-height);
+        left: 0;
+        right: 0;
+        background: rgba(5, 8, 6, 0.97);
+        border-bottom: 1px solid var(--border-subtle);
+        flex-direction: column;
+        padding: 24px;
+        gap: 20px;
+        display: none;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .hero-stats {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .bureau-card {
+        max-width: 100%;
+      }
+
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .join-banner {
+        padding: 40px 22px;
+      }
+
+      section {
+        padding: 72px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-grid"></div>
+  <div class="bg-glow"></div>
+
+  <!-- Navigation -->
+  <header>
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <div class="logo-circle nav-logo">
+          <img src="images/iec-logo.png" alt="IIUM Energy Club Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg class="logo-fallback-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="96" fill="#fbfaf5" stroke="#2d7a36" stroke-width="5"/>
+            <defs>
+              <path id="navTopArc" d="M 38,94 A 62,62 0 0,1 162,94"/>
+              <path id="navBotArc" d="M 28,112 A 74,74 0 0,0 172,112"/>
+            </defs>
+            <text fill="#0c3454" font-family="Space Grotesk, Arial, sans-serif" font-size="23" font-weight="800" letter-spacing="2">
+              <textPath href="#navTopArc" startOffset="50%" text-anchor="middle">IIUM</textPath>
+            </text>
+            <text fill="#0c3454" font-family="Space Grotesk, Arial, sans-serif" font-size="21" font-weight="800" letter-spacing="1.5">
+              <textPath href="#navBotArc" startOffset="50%" text-anchor="middle">ENERGY CLUB</textPath>
+            </text>
+            <path d="M92 64 C66 72 60 112 88 134 C74 114 78 88 94 74 Z" fill="#2d7a36"/>
+            <path d="M90 66 C74 78 72 102 82 118 C79 98 83 80 92 70 Z" fill="#3a9445"/>
+            <path d="M108 58 A40 40 0 0 1 108 138 L108 128 A30 30 0 0 0 108 68 Z" fill="#0c3454"/>
+            <g fill="#0c3454">
+              <rect x="128" y="62" width="10" height="10" transform="rotate(25 133 67)"/>
+              <rect x="140" y="80" width="10" height="10" transform="rotate(55 145 85)"/>
+              <rect x="143" y="102" width="10" height="10" transform="rotate(85 148 107)"/>
+              <rect x="134" y="122" width="10" height="10" transform="rotate(115 139 127)"/>
+              <rect x="116" y="133" width="10" height="10" transform="rotate(145 121 138)"/>
+            </g>
+            <polygon points="108,52 79,103 99,103 86,147 125,92 103,92" fill="#f5a614"/>
+          </svg>
+        </div>
+        <div class="brand-text">IIUM <span>ENERGY CLUB</span></div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle Menu">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Welcome</a></li>
+        <li><a href="#vision-mission">Vision &amp; Mission</a></li>
+        <li><a href="#bureaus">5 Bureaus</a></li>
+        <li><a href="#programs">Past Programs</a></li>
+        <li><a href="#connect">Connect</a></li>
+        <li>
+          <a href="https://chat.whatsapp.com/DzxlZU78KAsL0FQScyVMkO" target="_blank" rel="noopener noreferrer" class="nav-cta">
+            Join IEC
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- 1. Welcoming Hero Section -->
+  <section id="home">
+    <div class="container">
+      <div class="hero-content">
+        <!-- Prominent Club Logo -->
+        <div class="logo-circle hero-logo">
+          <img src="images/iec-logo.png" alt="IIUM Energy Club Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+          <svg class="logo-fallback-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="96" fill="#fbfaf5" stroke="#2d7a36" stroke-width="5"/>
+            <defs>
+              <path id="heroTopArc" d="M 38,94 A 62,62 0 0,1 162,94"/>
+              <path id="heroBotArc" d="M 28,112 A 74,74 0 0,0 172,112"/>
+            </defs>
+            <text fill="#0c3454" font-family="Space Grotesk, Arial, sans-serif" font-size="23" font-weight="800" letter-spacing="2">
+              <textPath href="#heroTopArc" startOffset="50%" text-anchor="middle">IIUM</textPath>
+            </text>
+            <text fill="#0c3454" font-family="Space Grotesk, Arial, sans-serif" font-size="21" font-weight="800" letter-spacing="1.5">
+              <textPath href="#heroBotArc" startOffset="50%" text-anchor="middle">ENERGY CLUB</textPath>
+            </text>
+            <path d="M92 64 C66 72 60 112 88 134 C74 114 78 88 94 74 Z" fill="#2d7a36"/>
+            <path d="M90 66 C74 78 72 102 82 118 C79 98 83 80 92 70 Z" fill="#3a9445"/>
+            <path d="M108 58 A40 40 0 0 1 108 138 L108 128 A30 30 0 0 0 108 68 Z" fill="#0c3454"/>
+            <g fill="#0c3454">
+              <rect x="128" y="62" width="10" height="10" transform="rotate(25 133 67)"/>
+              <rect x="140" y="80" width="10" height="10" transform="rotate(55 145 85)"/>
+              <rect x="143" y="102" width="10" height="10" transform="rotate(85 148 107)"/>
+              <rect x="134" y="122" width="10" height="10" transform="rotate(115 139 127)"/>
+              <rect x="116" y="133" width="10" height="10" transform="rotate(145 121 138)"/>
+            </g>
+            <polygon points="108,52 79,103 99,103 86,147 125,92 103,92" fill="#f5a614"/>
+          </svg>
+        </div>
+
+        <div class="hero-badge">
+          <span class="pulse-dot"></span>
+          International Islamic University Malaysia • IEC
+        </div>
+        <h1>Welcome All to <span>IIUM Energy Club</span></h1>
+        <p>
+          Connecting IIUM students to the pulse of Malaysia’s energy industry—fueling curiosity, sustainable innovation, and the next generation of energy leaders.
+        </p>
+        <div class="hero-actions">
+          <a href="https://chat.whatsapp.com/DzxlZU78KAsL0FQScyVMkO" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Join IEC Community
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+          </a>
+          <a href="#programs" class="btn-secondary">Explore Past Programs</a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <h3>5</h3>
+            <p>Specialized Technical Bureaus</p>
+          </div>
+          <div class="stat-item">
+            <h3>100%</h3>
+            <p>Student-Led Energy Innovation</p>
+          </div>
+          <div class="stat-item">
+            <h3>SDG 7</h3>
+            <p>Clean &amp; Affordable Energy Focus</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Vision & Mission Section -->
+  <section id="vision-mission">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Our Direction</span>
+        <h2>Vision &amp; Mission</h2>
+        <p>Shaping future-ready graduates equipped to lead Malaysia’s evolving energy landscape.</p>
+      </div>
+
+      <div class="vm-grid">
+        <!-- Vision Card -->
+        <div class="vm-card">
+          <div class="vm-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </div>
+          <h3>Our Vision</h3>
+          <p class="vm-lead">
+            To be IIUM’s premier gateway to Malaysia’s energy sector—igniting student curiosity, industry insight, and a passion to shape the nation’s energy future.
+          </p>
+        </div>
+
+        <!-- Mission Card -->
+        <div class="vm-card">
+          <div class="vm-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <circle cx="12" cy="12" r="6"></circle>
+              <circle cx="12" cy="12" r="2"></circle>
+            </svg>
+          </div>
+          <h3>Our Mission</h3>
+          <p class="vm-lead">
+            Fueling student potential through knowledge, sustainability, and industry opportunity:
+          </p>
+          <ul class="mission-list">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Empower</strong> students with sharp insights and real-world knowledge of the energy sector.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Champion</strong> awareness and innovation in sustainable energy solutions.</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+              <span><strong>Unlock</strong> high-impact opportunities to grow, connect, and excel in the industry.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 5 Bureaus Section -->
+  <section id="bureaus">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Core Specializations</span>
+        <h2>Our 5 Technical Bureaus</h2>
+        <p>IEC operates through five specialized bureaus working together to explore every frontier of modern energy.</p>
+      </div>
+
+      <div class="bureaus-grid">
+        <!-- Bureau 1: Combustion -->
+        <div class="bureau-card">
+          <div>
+            <div class="bureau-top">
+              <div class="bureau-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path>
+                </svg>
+              </div>
+              <span class="bureau-num">01</span>
+            </div>
+            <h3>Combustion Bureau</h3>
+            <p>Focusing on cleaner thermal systems, internal combustion engine optimization, emission reduction, and advanced thermodynamic applications.</p>
+          </div>
+        </div>
+
+        <!-- Bureau 2: Alternative Fuel -->
+        <div class="bureau-card">
+          <div>
+            <div class="bureau-top">
+              <div class="bureau-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                </svg>
+              </div>
+              <span class="bureau-num">02</span>
+            </div>
+            <h3>Alternative Fuel Bureau</h3>
+            <p>Exploring sustainable fuel solutions including biofuels, green hydrogen, synthetic fuels, and waste-to-energy innovations.</p>
+          </div>
+        </div>
+
+        <!-- Bureau 3: Efficiency -->
+        <div class="bureau-card">
+          <div>
+            <div class="bureau-top">
+              <div class="bureau-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+                </svg>
+              </div>
+              <span class="bureau-num">03</span>
+            </div>
+            <h3>Efficiency Bureau</h3>
+            <p>Driving campus energy audits, smart conservation strategies, low-carbon building practices, and waste-heat recovery projects.</p>
+          </div>
+        </div>
+
+        <!-- Bureau 4: Power -->
+        <div class="bureau-card">
+          <div>
+            <div class="bureau-top">
+              <div class="bureau-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+                </svg>
+              </div>
+              <span class="bureau-num">04</span>
+            </div>
+            <h3>Power Bureau</h3>
+            <p>Specializing in electrical power generation, smart grids, energy storage systems, and reliable power distribution networks.</p>
+          </div>
+        </div>
+
+        <!-- Bureau 5: Solar -->
+        <div class="bureau-card">
+          <div>
+            <div class="bureau-top">
+              <div class="bureau-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="5"></circle>
+                  <line x1="12" y1="1" x2="12" y2="3"></line>
+                  <line x1="12" y1="21" x2="12" y2="23"></line>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                  <line x1="1" y1="12" x2="3" y2="12"></line>
+                  <line x1="21" y1="12" x2="23" y2="12"></line>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+              </div>
+              <span class="bureau-num">05</span>
+            </div>
+            <h3>Solar Bureau</h3>
+            <p>Designing and deploying photovoltaic systems, solar tracking prototypes, and clean off-grid renewable energy solutions.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Past Programs Gallery Section -->
+  <section id="programs">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Photo Gallery</span>
+        <h2>Past Programs Organized</h2>
+        <p>Highlights and memories from IEC's workshops, hackathons, podcasts, conferences, and industrial visits.</p>
+      </div>
+
+      <div class="gallery-filters">
+        <button class="filter-btn active" data-filter="all">All Programs</button>
+        <button class="filter-btn" data-filter="workshop">Workshops &amp; Hackathon</button>
+        <button class="filter-btn" data-filter="visit">Visits</button>
+        <button class="filter-btn" data-filter="media">Conference &amp; Podcast</button>
+      </div>
+
+      <div class="gallery-grid" id="galleryGrid">
+        <!-- 1. EcoHack -->
+        <div class="program-card" data-category="workshop" onclick="openLightbox(this)">
+          <div class="program-img-box">
+            <span class="program-badge">Hackathon</span>
+            <img
+              src="images/ecohack.jpg"
+              alt="EcoHack"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'500\' viewBox=\'0 0 800 500\'><defs><linearGradient id=\'g1\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'><stop offset=\'0%25\' stop-color=\'%2308120c\'/><stop offset=\'100%25\' stop-color=\'%23123822\'/></linearGradient></defs><rect width=\'800\' height=\'500\' fill=\'url(%23g1)\'/><text x=\'400\' y=\'235\' fill=\'%23ffffff\' font-family=\'sans-serif\' font-size=\'28\' font-weight=\'bold\' text-anchor=\'middle\'>EcoHack</text><text x=\'400\' y=\'275\' fill=\'%234ade80\' font-family=\'sans-serif\' font-size=\'18\' text-anchor=\'middle\'>Save photo as images/ecohack.jpg</text></svg>';"
+            />
+          </div>
+          <div class="program-info">
+            <div class="program-date">IEC Innovation Challenge</div>
+            <h3>EcoHack</h3>
+            <p>Sustainability and clean-energy hackathon empowering participants to ideate and prototype impactful green solutions.</p>
+          </div>
+        </div>
+
+        <!-- 2. Podcast: Implementing Nuclear Energy in Malaysia -->
+        <div class="program-card" data-category="media" onclick="openLightbox(this)">
+          <div class="program-img-box">
+            <span class="program-badge">Podcast</span>
+            <img
+              src="images/podcast-nuclear.jpg"
+              alt="Podcast: Implementing Nuclear Energy in Malaysia"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'500\' viewBox=\'0 0 800 500\'><defs><linearGradient id=\'g2\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'><stop offset=\'0%25\' stop-color=\'%23070e0a\'/><stop offset=\'100%25\' stop-color=\'%23163020\'/></linearGradient></defs><rect width=\'800\' height=\'500\' fill=\'url(%23g2)\'/><text x=\'400\' y=\'235\' fill=\'%23ffffff\' font-family=\'sans-serif\' font-size=\'24\' font-weight=\'bold\' text-anchor=\'middle\'>Podcast: Nuclear Energy in Malaysia</text><text x=\'400\' y=\'275\' fill=\'%234ade80\' font-family=\'sans-serif\' font-size=\'18\' text-anchor=\'middle\'>Save photo as images/podcast-nuclear.jpg</text></svg>';"
+            />
+          </div>
+          <div class="program-info">
+            <div class="program-date">IEC Energy Podcast</div>
+            <h3>Podcast: Implementing Nuclear Energy in Malaysia</h3>
+            <p>Insightful discussion exploring the prospects, safety, policy readiness, and role of nuclear power in Malaysia's energy mix.</p>
+          </div>
+        </div>
+
+        <!-- 3. UKM Palm Oil Conference (AYLPOS 2025) -->
+        <div class="program-card" data-category="media" onclick="openLightbox(this)">
+          <div class="program-img-box">
+            <span class="program-badge">Conference &amp; Challenge</span>
+            <img
+              src="images/aylpos-ukm.jpg"
+              alt="UKM Palm Oil Conference — AYLPOS 2025"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'500\' viewBox=\'0 0 800 500\'><defs><linearGradient id=\'g3\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'><stop offset=\'0%25\' stop-color=\'%2309130d\'/><stop offset=\'100%25\' stop-color=\'%23143b24\'/></linearGradient></defs><rect width=\'800\' height=\'500\' fill=\'url(%23g3)\'/><text x=\'400\' y=\'235\' fill=\'%23ffffff\' font-family=\'sans-serif\' font-size=\'24\' font-weight=\'bold\' text-anchor=\'middle\'>UKM Palm Oil Conference (AYLPOS 2025)</text><text x=\'400\' y=\'275\' fill=\'%234ade80\' font-family=\'sans-serif\' font-size=\'18\' text-anchor=\'middle\'>Save photo as images/aylpos-ukm.jpg</text></svg>';"
+            />
+          </div>
+          <div class="program-info">
+            <div class="program-date">10 Dec 2025 • UKM</div>
+            <h3>UKM Palm Oil Conference (AYLPOS 2025)</h3>
+            <p>IEC delegates at the ASEAN Youth Leaders in Palm Oil Sustainability (AYLPOS) 2025 &amp; Palm Oil Innovation Challenge at Auditorium Akademia Siber Teknopolis, UKM.</p>
+          </div>
+        </div>
+
+        <!-- 4. Solar and Storage Live Malaysia Visit -->
+        <div class="program-card" data-category="visit" onclick="openLightbox(this)">
+          <div class="program-img-box">
+            <span class="program-badge">Industrial Visit</span>
+            <img
+              src="images/solar-storage-live.jpg"
+              alt="Solar and Storage Live Malaysia Visit"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'500\' viewBox=\'0 0 800 500\'><defs><linearGradient id=\'g4\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'><stop offset=\'0%25\' stop-color=\'%23060c08\'/><stop offset=\'100%25\' stop-color=\'%23102f1d\'/></linearGradient></defs><rect width=\'800\' height=\'500\' fill=\'url(%23g4)\'/><text x=\'400\' y=\'235\' fill=\'%23ffffff\' font-family=\'sans-serif\' font-size=\'24\' font-weight=\'bold\' text-anchor=\'middle\'>Solar &amp; Storage Live Malaysia Visit</text><text x=\'400\' y=\'275\' fill=\'%234ade80\' font-family=\'sans-serif\' font-size=\'18\' text-anchor=\'middle\'>Save photo as images/solar-storage-live.jpg</text></svg>';"
+            />
+          </div>
+          <div class="program-info">
+            <div class="program-date">Industry Expo Visit</div>
+            <h3>Solar and Storage Live Malaysia Visit</h3>
+            <p>Exposure trip to Malaysia's leading solar PV, smart grid, and energy storage exhibition to connect with clean-tech pioneers.</p>
+          </div>
+        </div>
+
+        <!-- 5. UMPSA Site Visit -->
+        <div class="program-card" data-category="visit" onclick="openLightbox(this)">
+          <div class="program-img-box">
+            <span class="program-badge">Site Visit</span>
+            <img
+              src="images/umpsa-visit.jpg"
+              alt="UMPSA Site Visit"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'500\' viewBox=\'0 0 800 500\'><defs><linearGradient id=\'g5\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'><stop offset=\'0%25\' stop-color=\'%2308120c\'/><stop offset=\'100%25\' stop-color=\'%23173c25\'/></linearGradient></defs><rect width=\'800\' height=\'500\' fill=\'url(%23g5)\'/><text x=\'400\' y=\'235\' fill=\'%23ffffff\' font-family=\'sans-serif\' font-size=\'26\' font-weight=\'bold\' text-anchor=\'middle\'>UMPSA Site Visit</text><text x=\'400\' y=\'275\' fill=\'%234ade80\' font-family=\'sans-serif\' font-size=\'18\' text-anchor=\'middle\'>Save photo as images/umpsa-visit.jpg</text></svg>';"
+            />
+          </div>
+          <div class="program-info">
+            <div class="program-date">Technical Excursion</div>
+            <h3>UMPSA Site Visit</h3>
+            <p>Educational site visit to Universiti Malaysia Pahang Al-Sultan Abdullah (UMPSA) exploring engineering labs and energy research facilities.</p>
+          </div>
+        </div>
+
+        <!-- 6. RE Workshop (Renewable Energy Workshop) -->
+        <div class="program-card" data-category="workshop" onclick="openLightbox(this)">
+          <div class="program-img-box">
+            <span class="program-badge">Workshop</span>
+            <img
+              src="images/re-workshop.jpg"
+              alt="RE Workshop (Renewable Energy Workshop)"
+              onerror="this.onerror=null; this.src='data:image/svg+xml;utf8,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'800\' height=\'500\' viewBox=\'0 0 800 500\'><defs><linearGradient id=\'g6\' x1=\'0\' y1=\'0\' x2=\'1\' y2=\'1\'><stop offset=\'0%25\' stop-color=\'%23060d09\'/><stop offset=\'100%25\' stop-color=\'%23133621\'/></linearGradient></defs><rect width=\'800\' height=\'500\' fill=\'url(%23g6)\'/><text x=\'400\' y=\'235\' fill=\'%23ffffff\' font-family=\'sans-serif\' font-size=\'26\' font-weight=\'bold\' text-anchor=\'middle\'>RE Workshop</text><text x=\'400\' y=\'275\' fill=\'%234ade80\' font-family=\'sans-serif\' font-size=\'18\' text-anchor=\'middle\'>Save photo as images/re-workshop.jpg</text></svg>';"
+            />
+          </div>
+          <div class="program-info">
+            <div class="program-date">Hands-On Training</div>
+            <h3>RE Workshop (Renewable Energy Workshop)</h3>
+            <p>Practical Renewable Energy Workshop equipping students with foundational skills in sustainable energy systems and clean technology.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Join & Connect Section -->
+  <section id="connect">
+    <div class="container">
+      <div class="join-banner">
+        <span class="section-tag">Be Part of IEC</span>
+        <h2>Join the IIUM Energy Club Community</h2>
+        <p>
+          Ready to explore Malaysia’s energy sector, join upcoming visits &amp; workshops, or collaborate with us? Hop straight into our WhatsApp community or connect with us online.
+        </p>
+
+        <div class="join-cta-group">
+          <a href="https://chat.whatsapp.com/DzxlZU78KAsL0FQScyVMkO" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+            </svg>
+            Join IEC WhatsApp Community
+          </a>
+          <a href="mailto:iiumenergyclub@gmail.com" class="btn-secondary">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+            iiumenergyclub@gmail.com
+          </a>
+        </div>
+
+        <div class="social-row">
+          <a href="https://www.instagram.com/iiumenergyclub/" target="_blank" rel="noopener noreferrer" class="social-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            Instagram: @iiumenergyclub
+          </a>
+
+          <a href="https://www.threads.net/@iiumenergyclub" target="_blank" rel="noopener noreferrer" class="social-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M19 12a7 7 0 1 0-2.5 5.4"></path>
+              <path d="M12 8.5a3.5 3.5 0 1 0 3.5 3.5v1.2a2.3 2.3 0 0 0 4.5.5V12"></path>
+            </svg>
+            Threads: @iiumenergyclub
+          </a>
+
+          <a href="https://www.tiktok.com/@iiumenergyclub" target="_blank" rel="noopener noreferrer" class="social-pill">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"></path>
+            </svg>
+            TikTok: @iiumenergyclub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lightbox Popup -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+    <div class="lightbox-content">
+      <button class="lightbox-close" onclick="forceCloseLightbox()" aria-label="Close">&times;</button>
+      <img src="" alt="" class="lightbox-img" id="lightboxImg" />
+      <div class="lightbox-body">
+        <div class="program-date" id="lightboxDate"></div>
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <a href="#home" class="brand">
+          <div class="logo-circle nav-logo">
+            <img src="images/iec-logo.png" alt="IIUM Energy Club Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+            <svg class="logo-fallback-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="100" cy="100" r="96" fill="#fbfaf5" stroke="#2d7a36" stroke-width="5"/>
+              <defs>
+                <path id="footTopArc" d="M 38,94 A 62,62 0 0,1 162,94"/>
+                <path id="footBotArc" d="M 28,112 A 74,74 0 0,0 172,112"/>
+              </defs>
+              <text fill="#0c3454" font-family="Space Grotesk, Arial, sans-serif" font-size="23" font-weight="800" letter-spacing="2">
+                <textPath href="#footTopArc" startOffset="50%" text-anchor="middle">IIUM</textPath>
+              </text>
+              <text fill="#0c3454" font-family="Space Grotesk, Arial, sans-serif" font-size="21" font-weight="800" letter-spacing="1.5">
+                <textPath href="#footBotArc" startOffset="50%" text-anchor="middle">ENERGY CLUB</textPath>
+              </text>
+              <path d="M92 64 C66 72 60 112 88 134 C74 114 78 88 94 74 Z" fill="#2d7a36"/>
+              <path d="M108 58 A40 40 0 0 1 108 138 L108 128 A30 30 0 0 0 108 68 Z" fill="#0c3454"/>
+              <polygon points="108,52 79,103 99,103 86,147 125,92 103,92" fill="#f5a614"/>
+            </svg>
+          </div>
+          <div class="brand-text">IIUM <span>ENERGY CLUB (IEC)</span></div>
+        </a>
+
+        <div class="footer-links">
+          <a href="#home">Welcome</a>
+          <a href="#vision-mission">Vision &amp; Mission</a>
+          <a href="#bureaus">5 Bureaus</a>
+          <a href="#programs">Past Programs</a>
+          <a href="https://chat.whatsapp.com/DzxlZU78KAsL0FQScyVMkO" target="_blank" rel="noopener noreferrer">WhatsApp Community</a>
+          <a href="mailto:iiumenergyclub@gmail.com">iiumenergyclub@gmail.com</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 IIUM Energy Club (IEC). International Islamic University Malaysia.</p>
+        <p>IG • Threads • TikTok: @iiumenergyclub</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Menu Toggle
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Gallery Category Filter
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const programCards = document.querySelectorAll('.program-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const filter = btn.dataset.filter;
+        programCards.forEach(card => {
+          if (filter === 'all' || card.dataset.category === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Lightbox Functions
+    const lightbox = document.getElementById('lightbox');
+    const lightboxImg = document.getElementById('lightboxImg');
+    const lightboxDate = document.getElementById('lightboxDate');
+    const lightboxTitle = document.getElementById('lightboxTitle');
+    const lightboxDesc = document.getElementById('lightboxDesc');
+
+    function openLightbox(card) {
+      const img = card.querySelector('img');
+      const date = card.querySelector('.program-date').innerText;
+      const title = card.querySelector('h3').innerText;
+      const desc = card.querySelector('.program-info p').innerText;
+
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxDate.innerText = date;
+      lightboxTitle.innerText = title;
+      lightboxDesc.innerText = desc;
+
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function forceCloseLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = 'auto';
+    }
+
+    function closeLightbox(e) {
+      if (e.target === lightbox) {
+        forceCloseLightbox();
+      }
+    }
+  </script>
+</body>
+</html>
